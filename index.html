@@ -1211,6 +1211,8 @@ document.querySelectorAll(".lab-items").forEach(function(ul){
 
 var toastTimer = null;
 function showToast(msg){
+  var drawerEl = document.getElementById("drawer");
+  if(drawerEl && drawerEl.classList.contains("open")) return;
   var t = document.getElementById("toast");
   t.textContent = msg;
   t.classList.add("show");
@@ -1375,7 +1377,6 @@ function enviarPedido(){
   window.open("https://wa.me/" + WA_TIENDA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
   cart = {}; /* pedido enviado: el carrito se vacía y queda guardado vacío */
   renderCart();
-  showToast("Abriendo WhatsApp con tu pedido…");
 }
 
 document.getElementById("waOrder").addEventListener("click", function(e){
@@ -1433,7 +1434,6 @@ function addToCart(id, btn){
     btn.classList.add("added"); btn.textContent = "✓ Agregado";
     setTimeout(function(){ btn.classList.remove("added"); btn.textContent = "🛒 Agregar al carrito"; }, 1200);
   }
-  showToast("🧴 " + p.name + " se agregó a tu carrito");
 }
 
 /* Toque en las tarjetas: se atiende el toque táctil (touchend) y también el clic.
@@ -1557,11 +1557,11 @@ document.getElementById("cartItems").addEventListener("click", function(e){
 });
 
 document.getElementById("clearCart").addEventListener("click", function(){
-  cart = {}; renderCart(); showToast("Carrito vaciado");
+  cart = {}; renderCart();
 });
 
 var drawer = document.getElementById("drawer"), overlay = document.getElementById("overlay");
-function openCart(){ drawer.classList.add("open"); overlay.classList.add("open"); drawer.setAttribute("aria-hidden","false"); document.getElementById("drawerBody").scrollTop = 0; }
+function openCart(){ var t = document.getElementById("toast"); if(t) t.classList.remove("show"); clearTimeout(toastTimer); drawer.classList.add("open"); overlay.classList.add("open"); drawer.setAttribute("aria-hidden","false"); document.getElementById("drawerBody").scrollTop = 0; }
 function closeCart(){ drawer.classList.remove("open"); overlay.classList.remove("open"); drawer.setAttribute("aria-hidden","true"); }
 document.getElementById("openCart").addEventListener("click", openCart);
 document.getElementById("closeCart").addEventListener("click", closeCart);
