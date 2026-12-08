@@ -251,6 +251,31 @@ section[id]{scroll-margin-top:76px}
 .wa-hint .ico{font-size:22px;line-height:1.3;flex:0 0 auto}
 .wa-hint strong{font-weight:800}
 .clear-btn{width:100%;background:none;border:0;color:var(--muted);font-weight:700;padding:12px;min-height:44px}
+.pagar-ahora-btn{width:100%;margin-top:12px;background:var(--green);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:1.02rem;min-height:54px}
+.pagar-ahora-btn[hidden]{display:none}
+.drawer-foot[hidden]{display:none}
+.pago-view{padding:12px 16px 0}
+.pago-view[hidden]{display:none}
+.pago-volver{background:none;border:0;color:var(--green);font-weight:800;padding:10px 4px;min-height:44px;font-size:1rem}
+.pago-titulo{margin:4px 0 12px;font-size:1.2rem}
+.pago-resumen{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.pago-renglon{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.pago-renglon .pago-info{flex:1;min-width:0}
+.pago-renglon h4{margin:0 0 2px;font-size:.95rem;line-height:1.3;overflow-wrap:anywhere}
+.pago-renglon .pago-detalle{font-size:.85rem;color:var(--muted)}
+.pago-renglon .pago-subtotal{font-weight:800;color:var(--green);white-space:nowrap;text-align:right}
+.pago-tarjeta{margin:0 0 14px;padding:12px;border:1.5px solid var(--sun);border-radius:12px;background:var(--sun-soft);box-sizing:border-box}
+.pago-metodo{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid var(--border);border-radius:10px;padding:12px;color:#222;font-weight:800}
+.pago-metodo input{width:22px;height:22px;flex:0 0 22px;margin:0}
+.pago-nota{font-size:.85rem;color:var(--muted);margin:10px 0 0;line-height:1.4}
+.pago-borrar-datos{width:100%;background:none;border:0;color:var(--danger);font-weight:700;padding:10px;min-height:44px}
+.pago-mensaje{background:var(--sun-soft);border:2px solid var(--sun);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-weight:700;line-height:1.45}
+.pago-mensaje[hidden]{display:none}
+.pago-foot{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--border);margin:0 -16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;box-sizing:border-box}
+.pago-total-articulos{font-size:.9rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.pago-total-precio{margin-left:auto;font-family:"Bitter",serif;font-size:1.35rem;font-weight:800;color:var(--green);white-space:nowrap;text-align:right}
+.pago-btn{background:var(--green);color:#fff;border:0;border-radius:12px;padding:14px 22px;font-weight:800;font-size:1.02rem;min-height:54px;min-width:104px}
+.pago-btn:disabled{opacity:.55}
 
 /* Detalle de producto (página completa) */
 .card{cursor:pointer;touch-action:manipulation}
@@ -695,12 +720,37 @@ body.vista-categoria #bandaCatalogo,body.vista-busqueda #bandaCatalogo{display:n
         <input class="checkout-input" id="coHoraRecoger" type="time">
       </div>
       <p class="checkout-error" id="checkoutError" hidden></p>
+      <button type="button" class="pagar-ahora-btn" id="btnPagarAhora" hidden>💳 Pagar ahora</button>
     </div>
     <p class="wa-hint" role="note"><span class="ico" aria-hidden="true">👉</span><span><strong>Al abrirse WhatsApp, pulsa Enviar para mandar tu pedido.</strong></span></p>
     <button class="clear-btn" id="clearCart">Vaciar carrito</button>
     </div>
+    <section class="pago-view" id="pagoView" hidden aria-label="Pagar pedido">
+      <button type="button" class="pago-volver" id="btnVolverCarrito">← Volver al carrito</button>
+      <h3 class="pago-titulo">Resumen del pedido</h3>
+      <div class="pago-resumen" id="pagoResumen"></div>
+      <div class="pago-tarjeta">
+        <p class="checkout-title">Método de pago</p>
+        <label class="pago-metodo"><input type="radio" name="metodoPago" value="tarjeta" checked> <span>Tarjeta de crédito o débito</span></label>
+        <p class="pago-nota">Los datos de tu tarjeta los captura el proveedor de pagos; esta página nunca los pide ni los guarda.</p>
+      </div>
+      <div class="pago-tarjeta">
+        <p class="checkout-title">Tus datos</p>
+        <label class="checkout-label" for="pagoNombre">Tu nombre</label>
+        <input class="checkout-input" id="pagoNombre" type="text" placeholder="¿Cómo te llamas?" autocomplete="name">
+        <label class="checkout-label" for="pagoTelefono">Tu celular</label>
+        <input class="checkout-input" id="pagoTelefono" type="tel" placeholder="10 dígitos" autocomplete="tel" inputmode="tel">
+        <button type="button" class="pago-borrar-datos" id="btnBorrarDatosCliente">Borrar mis datos guardados</button>
+      </div>
+      <p class="pago-mensaje" id="pagoMensaje" role="status" hidden></p>
+      <div class="pago-foot">
+        <span class="pago-total-articulos" id="pagoTotalArticulos">0 artículos</span>
+        <span class="pago-total-precio" id="pagoTotalPrecio">$0</span>
+        <button type="button" class="pago-btn" id="btnPagar">Pagar</button>
+      </div>
+    </section>
   </div>
-  <div class="drawer-foot">
+  <div class="drawer-foot" id="drawerFoot">
     <div class="total-row"><span>Total</span><span class="t" id="cartTotal">$0</span></div>
     <a class="wa-btn disabled" id="waOrder" href="#" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
   </div>
@@ -1352,6 +1402,337 @@ function guardarDatosCliente(nombre, telefono){
 }
 cargarDatosCliente();
 
+/* ===== Pagar ahora =====
+   Interfaz y flujo completos, pero todavía SIN proveedor de pagos ni
+   cuenta/CLABE definidos. El único punto de integración es
+   procesarPagoConProveedor(): hoy devuelve estado "sin_proveedor" y
+   nunca simula un pago aprobado. El mensaje de WhatsApp como pagado y
+   el registro como pagado solo pueden ejecutarse tras una confirmación
+   real del proveedor (estado "pagado" con referencia). */
+function formatoPesosCentavos(centavos){
+  var pesos = centavos / 100;
+  return "$" + pesos.toLocaleString("es-MX", {
+    minimumFractionDigits: centavos % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2
+  });
+}
+/* Única fuente de cálculo del pedido de pago: items validados con
+   tienePrecio(), cantidades enteras, montos enteros en centavos y
+   comisión. Resumen en pantalla, monto al proveedor, mensaje de
+   WhatsApp pagado y registro consumen este mismo objeto. */
+function calcularPedido(carrito){
+  var items = [];
+  var totalArticulos = 0, totalCentavos = 0;
+  var subLiquidosCentavos = 0, subOtrosCentavos = 0;
+  Object.keys(carrito || {}).forEach(function(id){
+    var p = PRODUCTS.find(function(x){ return x.id === id; });
+    var qty = Math.floor(Number(carrito[id]));
+    if(!tienePrecio(p) || !isFinite(qty) || qty < 1) return;
+    qty = Math.min(qty, 999);
+    var precioUnitarioCentavos = Math.round(p.price * 100);
+    var subtotalCentavos = precioUnitarioCentavos * qty;
+    items.push({
+      id: p.id, nombre: p.name, cat: p.cat, unit: p.unit || "",
+      cantidad: qty,
+      precioUnitarioCentavos: precioUnitarioCentavos,
+      subtotalCentavos: subtotalCentavos
+    });
+    totalArticulos += qty;
+    totalCentavos += subtotalCentavos;
+    if(p.cat === "liquidos") subLiquidosCentavos += subtotalCentavos;
+    else subOtrosCentavos += subtotalCentavos;
+  });
+  var tipoComision, porcentajeComision, comisionCentavos;
+  if(items.length === 0){
+    tipoComision = "sin artículos"; porcentajeComision = 0; comisionCentavos = 0;
+  }else if(subOtrosCentavos === 0){
+    tipoComision = "solo líquidos";
+    porcentajeComision = COMISION_LIQUIDOS_PCT;
+    comisionCentavos = Math.round(subLiquidosCentavos * porcentajeComision / 100);
+  }else if(subLiquidosCentavos === 0){
+    tipoComision = "solo otros"; porcentajeComision = 0;
+    comisionCentavos = COMISION_OTROS_FIJA * 100;
+  }else{
+    tipoComision = "mezclado";
+    porcentajeComision = COMISION_LIQUIDOS_PCT;
+    comisionCentavos = Math.round(subLiquidosCentavos * porcentajeComision / 100)
+      + COMISION_MEZCLADO_FIJA * 100;
+  }
+  return {
+    items: items,
+    totalArticulos: totalArticulos,
+    totalCentavos: totalCentavos,
+    total: totalCentavos / 100,
+    subLiquidosCentavos: subLiquidosCentavos,
+    subOtrosCentavos: subOtrosCentavos,
+    tipoComision: tipoComision,
+    porcentajeComision: porcentajeComision,
+    comisionCentavos: comisionCentavos,
+    comision: comisionCentavos / 100,
+    netoCentavos: totalCentavos - comisionCentavos,
+    neto: (totalCentavos - comisionCentavos) / 100
+  };
+}
+/* Máquina de estados: carrito -> resumen_pago -> procesando ->
+   pagado | rechazado | cancelado | error. pagado es terminal para
+   ese idPedido. */
+var TRANSICIONES_PAGO = {
+  carrito: ["resumen_pago"],
+  resumen_pago: ["procesando", "carrito"],
+  procesando: ["pagado", "rechazado", "cancelado", "error"],
+  rechazado: ["resumen_pago", "carrito"],
+  cancelado: ["resumen_pago", "carrito"],
+  error: ["resumen_pago", "carrito"],
+  pagado: []
+};
+var estadoPago = "carrito";
+var pedidoPagoActual = null;
+var idPedidoPago = null;
+var huellaPedidoPago = "";
+function transicionPago(nuevoEstado){
+  var permitidas = TRANSICIONES_PAGO[estadoPago] || [];
+  if(permitidas.indexOf(nuevoEstado) === -1) return false;
+  estadoPago = nuevoEstado;
+  if(pedidoPagoActual) pedidoPagoActual.estadoPago = nuevoEstado;
+  return true;
+}
+function generarIdPedidoPago(){
+  return "rayito-" + Date.now().toString(36) + "-"
+    + Math.random().toString(36).slice(2, 10);
+}
+/* idPedido único por intento: se reutiliza en reintentos del mismo
+   carrito (idempotencia) y cambia si el carrito cambia. */
+function prepararPedidoPago(){
+  var calculado = calcularPedido(cart);
+  if(calculado.totalArticulos === 0 || calculado.totalCentavos <= 0){
+    pedidoPagoActual = null; idPedidoPago = null; huellaPedidoPago = "";
+    return null;
+  }
+  var huella = JSON.stringify(calculado.items.map(function(it){
+    return [it.id, it.cantidad, it.precioUnitarioCentavos];
+  }));
+  if(!idPedidoPago || huella !== huellaPedidoPago){
+    idPedidoPago = generarIdPedidoPago();
+    huellaPedidoPago = huella;
+  }
+  calculado.idPedido = idPedidoPago;
+  calculado.cliente = {
+    nombre: document.getElementById("pagoNombre").value.trim()
+      || document.getElementById("coNombre").value.trim(),
+    telefono: document.getElementById("pagoTelefono").value.trim()
+      || document.getElementById("coTelefono").value.trim()
+  };
+  calculado.estadoPago = estadoPago;
+  calculado.referenciaProveedor = null;
+  calculado.creadoEn = new Date().toISOString();
+  pedidoPagoActual = calculado;
+  return calculado;
+}
+/* ÚNICO punto de integración con el proveedor de pagos.
+   Cuando exista proveedor/cuenta, aquí se crea el cobro tokenizado
+   (checkout hospedado del proveedor; la página nunca captura número
+   de tarjeta, vencimiento ni CVV) usando pedido.idPedido como clave
+   de idempotencia y pedido.totalCentavos como monto, y solo se
+   resuelve {estado:"pagado", referencia:"..."} con la confirmación
+   verificada del proveedor. Hoy no hay proveedor: sin_proveedor. */
+function procesarPagoConProveedor(pedido){
+  return Promise.resolve({
+    estado: "sin_proveedor",
+    referencia: null,
+    mensaje: "El pago con tarjeta estará disponible próximamente. "
+      + "Tu carrito sigue guardado; puedes pedir por WhatsApp como siempre."
+  });
+}
+/* Constructor del mensaje pagado: solo debe llamarse tras la
+   confirmación real del proveedor. Todo sale del mismo objeto. */
+function construirMensajeWhatsAppPagado(pedido){
+  var lines = [
+    "Hola Rayito de Sol, te hice este pedido.",
+    "HE PAGADO POR TRANSFERENCIA: " + formatoPesosCentavos(pedido.totalCentavos),
+    ""
+  ];
+  pedido.items.forEach(function(it){
+    lines.push("• " + it.cantidad + " × " + it.nombre
+      + (it.unit ? " (" + it.unit + ")" : "")
+      + " — " + formatoPesosCentavos(it.subtotalCentavos));
+  });
+  lines.push("", "Total de artículos: " + pedido.totalArticulos);
+  lines.push("Total: " + formatoPesosCentavos(pedido.totalCentavos) + " MXN");
+  if(pedido.cliente && pedido.cliente.nombre) lines.push("", "Nombre: " + pedido.cliente.nombre);
+  if(pedido.cliente && pedido.cliente.telefono) lines.push("Teléfono: " + pedido.cliente.telefono);
+  lines.push("Paso a recoger", "¡Gracias!");
+  return lines.join("\n");
+}
+function construirRegistroPedidoPagado(pedido){
+  return {
+    cliente: pedido.cliente.nombre,
+    telefono: pedido.cliente.telefono,
+    direccion: "",
+    articulos: pedido.items.map(function(it){
+      return it.cantidad + "x " + it.nombre + " "
+        + formatoPesosCentavos(it.subtotalCentavos);
+    }).join("; ") + "; Entrega: Paso a recoger; Pago confirmado, referencia: "
+      + pedido.referenciaProveedor,
+    entrega: "Paso a recoger",
+    total: pedido.total,
+    porcentaje: pedido.porcentajeComision,
+    comision: pedido.comision,
+    neto: pedido.neto
+  };
+}
+/* Inalcanzable mientras no haya proveedor: exige confirmación con
+   estado "pagado" y referencia del proveedor. */
+function finalizarPagoConfirmado(pedido, confirmacion){
+  if(!pedido || !confirmacion || confirmacion.estado !== "pagado"
+      || !confirmacion.referencia) return false;
+  if(estadoPago !== "procesando") return false;
+  pedido.referenciaProveedor = confirmacion.referencia;
+  if(!transicionPago("pagado")) return false;
+  guardarDatosCliente(pedido.cliente.nombre, pedido.cliente.telefono);
+  mandarPedidoAMiComision(construirRegistroPedidoPagado(pedido));
+  window.open("https://wa.me/" + WA_TIENDA + "?text="
+    + encodeURIComponent(construirMensajeWhatsAppPagado(pedido)), "_blank");
+  cart = {};
+  pedidoPagoActual = null; idPedidoPago = null; huellaPedidoPago = "";
+  estadoPago = "carrito"; /* siguiente compra: máquina nueva, id ya consumido */
+  mostrarVistaCarritoPago();
+  renderCart();
+  return true;
+}
+function mostrarMensajePago(msg){
+  var el = document.getElementById("pagoMensaje");
+  if(!msg){ el.hidden = true; el.textContent = ""; return; }
+  el.textContent = msg;
+  el.hidden = false;
+}
+function renderResumenPago(pedido){
+  var box = document.getElementById("pagoResumen");
+  box.innerHTML = "";
+  pedido.items.forEach(function(it){
+    var row = document.createElement("div");
+    row.className = "pago-renglon";
+    var info = document.createElement("div");
+    info.className = "pago-info";
+    var h = document.createElement("h4");
+    h.textContent = it.nombre;
+    var det = document.createElement("span");
+    det.className = "pago-detalle";
+    det.textContent = it.cantidad + " × "
+      + formatoPesosCentavos(it.precioUnitarioCentavos)
+      + (it.unit ? " " + it.unit : " c/u");
+    info.appendChild(h); info.appendChild(det);
+    var sub = document.createElement("span");
+    sub.className = "pago-subtotal";
+    sub.textContent = formatoPesosCentavos(it.subtotalCentavos);
+    row.appendChild(info); row.appendChild(sub);
+    box.appendChild(row);
+  });
+  document.getElementById("pagoTotalArticulos").textContent =
+    pedido.totalArticulos + (pedido.totalArticulos === 1 ? " artículo" : " artículos");
+  document.getElementById("pagoTotalPrecio").textContent =
+    formatoPesosCentavos(pedido.totalCentavos);
+}
+function sincronizarDatosPagoDesdeCarrito(){
+  cargarDatosCliente();
+  document.getElementById("pagoNombre").value =
+    document.getElementById("coNombre").value;
+  document.getElementById("pagoTelefono").value =
+    document.getElementById("coTelefono").value;
+}
+function sincronizarDatosCarritoDesdePago(){
+  document.getElementById("coNombre").value =
+    document.getElementById("pagoNombre").value;
+  document.getElementById("coTelefono").value =
+    document.getElementById("pagoTelefono").value;
+}
+function mostrarVistaCarritoPago(){
+  document.getElementById("pagoView").hidden = true;
+  document.getElementById("drawerFoot").hidden = false;
+  document.getElementById("cartItems").style.display = "";
+  document.getElementById("reviewHint").style.display = "";
+}
+function abrirVistaPago(){
+  var pedido = prepararPedidoPago();
+  if(!pedido) return;
+  if(estadoPago !== "resumen_pago" && !transicionPago("resumen_pago")) return;
+  sincronizarDatosPagoDesdeCarrito();
+  pedido = prepararPedidoPago();
+  if(!pedido) return;
+  mostrarMensajePago("");
+  renderResumenPago(pedido);
+  document.getElementById("reviewHint").style.display = "none";
+  document.getElementById("cartItems").style.display = "none";
+  document.getElementById("checkoutWrap").style.display = "none";
+  document.getElementById("drawerFoot").hidden = true;
+  document.getElementById("pagoView").hidden = false;
+  var t = document.getElementById("toast");
+  if(t) t.classList.remove("show");
+  clearTimeout(toastTimer);
+  document.getElementById("drawerBody").scrollTop = 0;
+}
+function volverAlCarritoPago(){
+  if(estadoPago === "procesando") return;
+  sincronizarDatosCarritoDesdePago();
+  if(estadoPago !== "carrito") transicionPago("carrito");
+  mostrarVistaCarritoPago();
+  renderCart();
+  document.getElementById("drawerBody").scrollTop = 0;
+}
+function intentarPagar(){
+  if(estadoPago === "procesando") return; /* anti doble envío */
+  sincronizarDatosCarritoDesdePago();
+  var nombre = document.getElementById("pagoNombre").value.trim();
+  if(!nombre){
+    mostrarMensajePago("Escribe tu nombre para saber quién pide.");
+    document.getElementById("pagoNombre").focus();
+    return;
+  }
+  var pedido = prepararPedidoPago();
+  if(!pedido){ volverAlCarritoPago(); return; }
+  if(estadoPago !== "resumen_pago" && !transicionPago("resumen_pago")) return;
+  if(!transicionPago("procesando")) return;
+  var btn = document.getElementById("btnPagar");
+  btn.disabled = true;
+  btn.textContent = "Procesando…";
+  mostrarMensajePago("");
+  procesarPagoConProveedor(pedido).then(function(resultado){
+    if(resultado && resultado.estado === "pagado" && resultado.referencia){
+      finalizarPagoConfirmado(pedido, resultado);
+      return;
+    }
+    if(resultado && resultado.estado === "rechazado"){
+      transicionPago("rechazado");
+      mostrarMensajePago(resultado.mensaje
+        || "El pago fue rechazado. Tu carrito sigue guardado; puedes intentarlo otra vez o pedir por WhatsApp.");
+    }else if(resultado && resultado.estado === "cancelado"){
+      transicionPago("cancelado");
+      mostrarMensajePago(resultado.mensaje
+        || "Cancelaste el pago. Tu carrito sigue guardado.");
+    }else{
+      transicionPago("error");
+      mostrarMensajePago((resultado && resultado.mensaje)
+        || "El pago con tarjeta estará disponible próximamente. Tu carrito sigue guardado; puedes pedir por WhatsApp como siempre.");
+    }
+  }).catch(function(){
+    if(estadoPago === "procesando") transicionPago("error");
+    mostrarMensajePago("No se pudo procesar el pago. Tu carrito sigue guardado; puedes pedir por WhatsApp como siempre.");
+  }).then(function(){
+    btn.disabled = false;
+    btn.textContent = "Pagar";
+  });
+}
+document.getElementById("btnPagarAhora").addEventListener("click", abrirVistaPago);
+document.getElementById("btnVolverCarrito").addEventListener("click", volverAlCarritoPago);
+document.getElementById("btnPagar").addEventListener("click", intentarPagar);
+document.getElementById("btnBorrarDatosCliente").addEventListener("click", function(){
+  try{ localStorage.removeItem(CLAVE_CLIENTE); }catch(err){}
+  document.getElementById("coNombre").value = "";
+  document.getElementById("coTelefono").value = "";
+  document.getElementById("pagoNombre").value = "";
+  document.getElementById("pagoTelefono").value = "";
+  mostrarMensajePago("Tus datos guardados se borraron de este teléfono.");
+});
+
 function enviarPedido(){
   var info = cartCountTotal();
   if(info.n === 0) return;
@@ -1396,6 +1777,11 @@ function renderCart(){
     wa.classList.add("disabled"); wa.removeAttribute("href");
     document.getElementById("checkoutWrap").style.display = "none";
     document.getElementById("reviewHint").style.display = "none";
+    document.getElementById("btnPagarAhora").hidden = true;
+    if(!document.getElementById("pagoView").hidden){
+      if(estadoPago !== "procesando" && estadoPago !== "carrito") transicionPago("carrito");
+      mostrarVistaCarritoPago();
+    }
     return;
   }
   box.innerHTML = "";
@@ -1418,8 +1804,18 @@ function renderCart(){
   ultimoPedidoLineas = lines;
   wa.href = "https://wa.me/" + WA_TIENDA + "?text=" + encodeURIComponent(lines.join("\n"));
   wa.classList.remove("disabled");
-  document.getElementById("checkoutWrap").style.display = "";
-  document.getElementById("reviewHint").style.display = "";
+  document.getElementById("btnPagarAhora").hidden = !(info.total > 0);
+  if(!document.getElementById("pagoView").hidden){
+    document.getElementById("checkoutWrap").style.display = "none";
+    document.getElementById("reviewHint").style.display = "none";
+    box.style.display = "none";
+    var pedidoActualizado = prepararPedidoPago();
+    if(pedidoActualizado) renderResumenPago(pedidoActualizado);
+  }else{
+    document.getElementById("checkoutWrap").style.display = "";
+    document.getElementById("reviewHint").style.display = "";
+    box.style.display = "";
+  }
 }
 
 function addToCart(id, btn){
@@ -1561,7 +1957,7 @@ document.getElementById("clearCart").addEventListener("click", function(){
 });
 
 var drawer = document.getElementById("drawer"), overlay = document.getElementById("overlay");
-function openCart(){ var t = document.getElementById("toast"); if(t) t.classList.remove("show"); clearTimeout(toastTimer); drawer.classList.add("open"); overlay.classList.add("open"); drawer.setAttribute("aria-hidden","false"); document.getElementById("drawerBody").scrollTop = 0; }
+function openCart(){ var t = document.getElementById("toast"); if(t) t.classList.remove("show"); clearTimeout(toastTimer); if(!document.getElementById("pagoView").hidden && estadoPago !== "procesando") volverAlCarritoPago(); drawer.classList.add("open"); overlay.classList.add("open"); drawer.setAttribute("aria-hidden","false"); document.getElementById("drawerBody").scrollTop = 0; }
 function closeCart(){ drawer.classList.remove("open"); overlay.classList.remove("open"); drawer.setAttribute("aria-hidden","true"); }
 document.getElementById("openCart").addEventListener("click", openCart);
 document.getElementById("closeCart").addEventListener("click", closeCart);
