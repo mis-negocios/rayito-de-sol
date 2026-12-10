@@ -173,11 +173,13 @@ section[id]{scroll-margin-top:76px}
 .price-note{font-size:.72rem;color:var(--muted);font-style:italic;margin:2px 0 0;line-height:1.35}
 .card .price small{font-size:.75rem;color:var(--muted);font-family:"Nunito Sans",sans-serif;font-weight:700}
 .add-btn{margin-top:8px;width:100%;background:var(--sun);color:#231a00;border:0;border-radius:12px;padding:12px 10px;font-weight:800;font-size:.95rem;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.qty-picker{display:flex;align-items:center;gap:6px;margin-top:8px}
-.qty-picker button{width:44px;height:44px;flex:0 0 44px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--ink);font-size:20px;font-weight:800;display:grid;place-items:center}
-.qty-picker input{flex:1;min-width:0;width:100%;height:44px;text-align:center;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:#222;font:inherit;font-weight:800;font-size:1rem;padding:6px 2px}
+.qty-picker{display:grid;grid-template-columns:36px minmax(44px,76px) 36px;gap:5px;align-items:center;margin-top:8px;width:100%}
+.qty-picker button{width:36px;height:44px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);color:var(--ink);font-size:20px;font-weight:800;display:grid;place-items:center;padding:0}
+.qty-picker input{min-width:44px;width:100%;height:44px;text-align:center;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:#222;font:inherit;font-weight:800;font-size:1.05rem;padding:6px 2px;-moz-appearance:textfield;appearance:textfield}
+.qty-picker input::-webkit-outer-spin-button,.qty-picker input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .qty-picker input:focus{outline:3px solid var(--sun);outline-offset:1px}
-.qty-picker .qty-label{font-size:.8rem;font-weight:800;color:var(--muted)}
+.qty-picker .qty-label{grid-column:1/-1;font-size:.8rem;font-weight:800;color:var(--muted);line-height:1.1}
+@media(max-width:359px){.qty-picker{grid-template-columns:32px minmax(40px,76px) 32px;gap:4px}.qty-picker button{width:32px}.qty-picker input{min-width:40px}}
 .add-btn:active{transform:scale(.98)}
 .add-btn.added{background:var(--green);color:#fff}
 @media (prefers-color-scheme: dark){.add-btn.added{color:#0e1a10}}
