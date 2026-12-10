@@ -261,9 +261,9 @@ section[id]{scroll-margin-top:76px}
 .dato-transferencia .dato-valor{display:block;font-weight:800;overflow-wrap:anywhere}
 .copiar-btn{flex:0 0 auto;border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:800;padding:10px 12px;min-height:44px}
 @media (prefers-color-scheme: dark){.copiar-btn{color:#0e1a10}}
-.comprobante-input{width:100%;box-sizing:border-box;border:1.5px dashed var(--border);border-radius:10px;padding:11px 12px;font-size:.95rem;background:#fff;color:#222}
-.enviar-comprobante-btn{width:100%;margin-top:12px;background:#1faa55;color:#fff;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:1rem;min-height:54px}
-.transferencia-nota{font-size:.85rem;color:var(--muted);margin:10px 0 0;line-height:1.45}
+.transferencia-aviso{color:#c62828;font-weight:800;margin:12px 0 0;line-height:1.45}
+@media (prefers-color-scheme: dark){.transferencia-aviso{color:#ff7b72}}
+.ya-lo-hice-btn{width:100%;margin-top:12px;background:#1faa55;color:#fff;border:0;border-radius:12px;padding:14px;font-weight:800;font-size:1rem;min-height:54px}
 
 /* Detalle de producto (página completa) */
 .card{cursor:pointer;touch-action:manipulation}
@@ -407,15 +407,27 @@ body:not(.vista-categoria):not(.vista-busqueda) #catalogo .section-head,
 body:not(.vista-categoria):not(.vista-busqueda) #catalogo .filters,
 body:not(.vista-categoria):not(.vista-busqueda) #catalogo #productGrid{display:none}
 
-/* v72: video de inicio se retira hacia arriba y aparece «Catálogo» */
+/* v74: video de inicio a 2x se retira hacia arriba y «Catálogo» entra letra por letra */
 .hero-logo-stage{overflow:hidden;max-height:100vw;transition:max-height .9s ease,opacity .7s ease,transform .9s ease}
 .hero-logo-stage.video-terminado{max-height:0;opacity:0;transform:translateY(-48px);pointer-events:none}
-.catalogo-inicio{opacity:0;transform:translateY(36px);transition:opacity .7s ease .15s,transform .8s ease .15s;margin-top:22px}
-.catalogo-inicio.visible{opacity:1;transform:translateY(0)}
-.catalogo-inicio h2{font-size:2rem;font-weight:800;margin:0}
-.catalogo-inicio h2::after{content:"";display:block;width:64px;height:6px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,var(--sun),var(--green));transform:skewX(-24deg)}
+.catalogo-inicio{opacity:0;transition:opacity .35s ease;margin-top:22px}
+.catalogo-inicio.visible{opacity:1}
+.catalogo-inicio h2{font-size:clamp(2.75rem,12vw,4.25rem);line-height:1.05;font-weight:900;margin:0;color:var(--ink)}
+.catalogo-letras{display:inline-flex;gap:.09em}
+.catalogo-letras span{display:inline-block;opacity:0;transform:translateX(-34px) translateY(8px) rotate(-4deg);filter:blur(4px)}
+.catalogo-inicio.visible .catalogo-letras span{animation:catalogoLetra .55s cubic-bezier(.2,.9,.25,1.25) both}
+.catalogo-inicio.visible .catalogo-letras span:nth-child(2){animation-delay:.07s}
+.catalogo-inicio.visible .catalogo-letras span:nth-child(3){animation-delay:.14s}
+.catalogo-inicio.visible .catalogo-letras span:nth-child(4){animation-delay:.21s}
+.catalogo-inicio.visible .catalogo-letras span:nth-child(5){animation-delay:.28s}
+.catalogo-inicio.visible .catalogo-letras span:nth-child(6){animation-delay:.35s}
+.catalogo-inicio.visible .catalogo-letras span:nth-child(7){animation-delay:.42s}
+.catalogo-inicio.visible .catalogo-letras span:nth-child(8){animation-delay:.49s}
+@keyframes catalogoLetra{to{opacity:1;transform:translateX(0) translateY(0) rotate(0);filter:blur(0)}}
+.catalogo-inicio h2::after{content:"";display:block;width:88px;height:7px;margin-top:12px;border-radius:2px;background:linear-gradient(90deg,var(--sun),var(--green));transform:skewX(-24deg) scaleX(0);transform-origin:left center;transition:transform .55s ease .55s}
+.catalogo-inicio.visible h2::after{transform:skewX(-24deg) scaleX(1)}
 body.vista-categoria .catalogo-inicio,body.vista-busqueda .catalogo-inicio{display:none}
-@media(prefers-reduced-motion:reduce){.hero-logo-stage,.catalogo-inicio{transition:none}}
+@media(prefers-reduced-motion:reduce){.hero-logo-stage,.catalogo-inicio,.catalogo-inicio h2::after{transition:none}.catalogo-letras span{opacity:1;transform:none;filter:none}.catalogo-inicio.visible .catalogo-letras span{animation:none}.catalogo-inicio h2::after{transform:skewX(-24deg) scaleX(1)}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0d5c46">
@@ -458,7 +470,7 @@ body.vista-categoria .catalogo-inicio,body.vista-busqueda .catalogo-inicio{displ
   </div>
 
   <!-- Servicios -->
-  <div class="wrap catalogo-inicio" id="catalogoInicio"><h2>Catálogo</h2></div>
+  <div class="wrap catalogo-inicio" id="catalogoInicio"><h2 aria-label="Catálogo"><span class="catalogo-letras" aria-hidden="true"><span>C</span><span>a</span><span>t</span><span>á</span><span>l</span><span>o</span><span>g</span><span>o</span></span></h2></div>
   <section id="servicios" aria-label="Catálogos">
     <div class="wrap">
       <div class="services">
@@ -692,17 +704,15 @@ body.vista-categoria .catalogo-inicio,body.vista-busqueda .catalogo-inicio{displ
       <div class="transferencia-panel" id="transferenciaPanel" hidden>
         <p class="checkout-title">Datos para tu transferencia</p>
         <div class="dato-transferencia">
-          <span class="dato-texto"><span class="dato-etiqueta">Nombre</span><span class="dato-valor" id="transferenciaNombre">Soledad Jiménez</span></span>
-          <button type="button" class="copiar-btn" data-copiar="Soledad Jiménez">Copiar</button>
+          <span class="dato-texto"><span class="dato-etiqueta">Nombre</span><span class="dato-valor" id="transferenciaNombre">María Soledad Jiménez</span></span>
+          <button type="button" class="copiar-btn" data-copiar="María Soledad Jiménez">Copiar</button>
         </div>
         <div class="dato-transferencia">
           <span class="dato-texto"><span class="dato-etiqueta">Número de cuenta</span><span class="dato-valor" id="transferenciaNumero">7229 6901 3769 0214 48</span></span>
           <button type="button" class="copiar-btn" data-copiar="722969013769021448">Copiar</button>
         </div>
-        <label class="checkout-label" for="comprobanteArchivo">Sube tu comprobante</label>
-        <input class="comprobante-input" id="comprobanteArchivo" type="file" accept="image/*,.pdf">
-        <p class="transferencia-nota" id="comprobanteNota">Al enviar se abre WhatsApp con tu pedido; si el comprobante no se adjunta solo, adjúntalo en el chat de la tienda.</p>
-        <button type="button" class="enviar-comprobante-btn" id="btnEnviarComprobante">💬 Enviar comprobante por WhatsApp</button>
+        <p class="transferencia-aviso" role="note">Recuerda mandar tu comprobante de pago para preparar tu pedido</p>
+        <button type="button" class="ya-lo-hice-btn" id="btnYaLoHice">Ya lo hice</button>
       </div>
     </div>
     <p class="wa-hint" role="note"><span class="ico" aria-hidden="true">👉</span><span><strong>Al abrirse WhatsApp, pulsa Enviar para mandar tu pedido.</strong></span></p>
@@ -1381,11 +1391,9 @@ cargarDatosCliente();
 
 /* ===== Pagar ahora: transferencia =====
    «Pagar ahora» despliega los datos de transferencia copiables y el
-   campo para subir el comprobante. No se capturan datos de tarjeta.
-   El comprobante se comparte con Web Share si el teléfono lo permite;
-   si no, se abre el WhatsApp de la tienda con el pedido y el cliente
-   adjunta el comprobante en el chat. */
-var TRANSFERENCIA_NOMBRE = "Soledad Jiménez";
+   aviso de mandar el comprobante. No se capturan datos de tarjeta.
+   «Ya lo hice» abre el WhatsApp de la tienda con el resumen del pedido. */
+var TRANSFERENCIA_NOMBRE = "María Soledad Jiménez";
 var TRANSFERENCIA_NUMERO = "722969013769021448";
 function copiarTexto(texto, btn){
   function listo(){
@@ -1414,7 +1422,7 @@ document.getElementById("btnPagarAhora").addEventListener("click", function(){
   if(!panel.hidden) panel.scrollIntoView({block:"nearest"});
 });
 document.getElementById("btnPagarAlLlegar").addEventListener("click", function(){ enviarPedido("efectivo"); });
-document.getElementById("btnEnviarComprobante").addEventListener("click", enviarComprobante);
+document.getElementById("btnYaLoHice").addEventListener("click", confirmarPagoTransferencia);
 
 function validarDatosPedido(){
   var info = cartCountTotal();
@@ -1453,28 +1461,14 @@ function vaciarCarritoTrasPedido(){
   document.getElementById("btnPagarAhora").setAttribute("aria-expanded", "false");
   renderCart();
 }
-function enviarComprobante(){
+function confirmarPagoTransferencia(){
   var datos = validarDatosPedido();
   if(!datos) return;
-  var input = document.getElementById("comprobanteArchivo");
-  var archivo = input && input.files && input.files[0] ? input.files[0] : null;
-  var texto = lineasPedido(datos, "Pago por transferencia. Te envío mi comprobante.").join("\n");
-  function abrirWhatsAppTienda(){
-    registrarPedido(datos, "transferencia, comprobante por WhatsApp");
-    window.open("https://wa.me/" + WA_TIENDA + "?text=" + encodeURIComponent(texto), "_blank");
-    vaciarCarritoTrasPedido();
-  }
-  if(archivo && navigator.share && navigator.canShare && navigator.canShare({files:[archivo]})){
-    navigator.share({files:[archivo], text:texto, title:"Comprobante Rayito de Sol"}).then(function(){
-      registrarPedido(datos, "transferencia, comprobante por WhatsApp");
-      vaciarCarritoTrasPedido();
-    }).catch(function(err){
-      if(err && err.name === "AbortError") return; /* canceló: no se registra ni se vacía */
-      abrirWhatsAppTienda();
-    });
-  }else{
-    abrirWhatsAppTienda();
-  }
+  var lines = lineasPedido(datos, "Pago por transferencia.");
+  lines[0] = "Hola Rayito de Sol, ya he pagado, paso a recoger";
+  registrarPedido(datos, "transferencia, comprobante por WhatsApp");
+  window.open("https://wa.me/" + WA_TIENDA + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+  vaciarCarritoTrasPedido();
 }
 
 function enviarPedido(pago){
@@ -1734,6 +1728,16 @@ renderCart();
   var titulo=document.getElementById("catalogoInicio");
   if(!stage||!video||!titulo) return;
   var hecho=false;
+  function acelerar(){
+    video.muted=true;
+    video.loop=false;
+    video.defaultPlaybackRate=2;
+    video.playbackRate=2;
+  }
+  acelerar();
+  video.addEventListener("loadedmetadata",acelerar);
+  video.addEventListener("canplay",acelerar);
+  video.addEventListener("play",acelerar);
   function terminar(){
     if(hecho) return; hecho=true;
     stage.classList.add("video-terminado");
