@@ -204,6 +204,12 @@ body.vista-secciones .seccion-card .seccion-foto{position:absolute;top:0;right:0
 body.vista-secciones .seccion-card .seccion-foto img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 38%);mask-image:linear-gradient(to right,transparent 0,#000 38%)}
 body.vista-secciones .seccion-card .seccion-texto{position:relative;z-index:1;max-width:44%}
 body.vista-secciones .seccion-card .seccion-flecha{display:none}
+/* v92: galeria de 2 columnas solo dentro de «Para tu ropa» (maqueta aprobada 11 dic 2026) */
+#productGrid.galeria-ropa{grid-template-columns:repeat(2,1fr);gap:12px}
+#productGrid.galeria-ropa .card{position:relative;padding:0;border:0;box-shadow:none;background:transparent;border-radius:18px;overflow:hidden;aspect-ratio:1/1}
+#productGrid.galeria-ropa .card .galeria-foto{position:absolute;inset:0}
+#productGrid.galeria-ropa .card .galeria-foto img{width:100%;height:100%;object-fit:cover;display:block}
+#productGrid.galeria-ropa .card .galeria-nombre{position:absolute;left:0;right:0;bottom:0;padding:38px 12px 10px;color:#fff;font-weight:800;font-size:1rem;line-height:1.25;text-align:left;text-shadow:0 1px 6px rgba(0,0,0,.55);background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55))}
 
 .opcion-picker{border:2px solid var(--border);border-radius:18px;padding:10px;margin:14px 0;background:var(--surface)}
 .opcion-picker h4{margin:0 0 8px;font-size:1.1rem}
@@ -1349,6 +1355,8 @@ function renderProducts(filter){
   var shown = 0;
   var q = currentQuery;
   document.body.classList.toggle("vista-secciones", filter === "liquidos" && !q && !seccionLiquidos);
+  var esGaleriaRopa = (filter === "liquidos" && seccionLiquidos === "ropa");
+  grid.classList.toggle("galeria-ropa", esGaleriaRopa);
   if(filter === "liquidos" && !q && !seccionLiquidos){
     var cont = document.createElement("div"); cont.className = "secciones-liquidos";
     SECCIONES_LIQUIDOS.forEach(function(sec){
@@ -1389,7 +1397,9 @@ function renderProducts(filter){
     var priceRow = (tienePrecio(p) || p.priceText) ? '<div class="price-row"><span class="price">' + (p.priceText || precioTarjeta) + '</span><small>' + (p.priceText ? '' : (p.unit ? 'MXN ' + p.unit : 'MXN')) + '</small></div>' : '';
     card.innerHTML = soloNombre
       ? '<div class="card-body"><h3>' + p.name + '</h3></div>'
-      : photo +
+      : (esGaleriaRopa && p.img)
+        ? '<div class="galeria-foto"><img src="' + p.img + '" alt="' + p.alt + '" loading="lazy"></div><span class="galeria-nombre">' + p.name + '</span>'
+        : photo +
       '<div class="card-body">' +
         '<span class="cat">' + p.catLabel + '</span>' +
         '<h3>' + p.name + '</h3>' +
