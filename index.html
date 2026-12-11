@@ -484,6 +484,19 @@ body:not(.vista-categoria):not(.vista-busqueda) #catalogo #productGrid{display:n
 .catalogo-inicio.visible h2::after{transform:skewX(-24deg) scaleX(1)}
 body.vista-categoria .catalogo-inicio,body.vista-busqueda .catalogo-inicio{display:none}
 @media(prefers-reduced-motion:reduce){.hero-logo-stage,.catalogo-inicio,.catalogo-inicio h2::after{transition:none}.catalogo-letras span{opacity:1;transform:none;filter:none}.catalogo-inicio.visible .catalogo-letras span{animation:none}.catalogo-inicio h2::after{transform:skewX(-24deg) scaleX(1)}}
+
+/* v86: detalle compacto como la maqueta original aprobada */
+.p-body{padding:12px 16px 18px;gap:6px}
+.p-desc{font-size:.92rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p-meta{margin:0;font-size:.82rem;color:var(--muted);font-weight:700}
+.p-avisos{margin-top:10px;font-size:.68rem}
+.detail-view.con-selector .p-photo,.detail-view.con-selector .p-thumbs{display:none}
+.opcion-picker{margin:8px 0}
+.opcion-cuerpo{min-height:300px}
+.opcion-lista{flex:1.05 1 0}
+.opcion-foto{flex:1.15 1 0;justify-content:flex-start}
+.opcion-foto img{flex:1 1 auto;min-height:0;width:100%;height:100%;max-height:none;object-fit:contain}
+@media(max-width:560px){.opcion-cuerpo{min-height:280px}.opcion-lista{flex:1.05 1 0}.opcion-foto{flex:1.15 1 0}.opcion-foto img{max-height:none}}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0d5c46">
@@ -799,15 +812,11 @@ body.vista-categoria .catalogo-inicio,body.vista-busqueda .catalogo-inicio{displ
       <span class="p-cat" id="pCat"></span>
       <h3 id="pName"></h3>
       <div class="p-price-row"><span class="p-price" id="pPrice"></span><small id="pUnit"></small></div>
-      <p class="price-note">Los precios están sujetos a cambio sin previo aviso.</p>
-      <p class="price-note">Todas las imágenes son de referencia. Modificadas por IA.</p>
       <p class="p-desc" id="pDesc"></p>
-      <div class="p-info">
-        <h4>Beneficios / Más información</h4>
-        <p id="pInfo"></p>
-        <p class="p-meta" id="pMeta"></p>
-      </div>
+      <p class="p-meta" id="pMeta"></p>
+      <span id="pInfo" hidden></span>
       <div id="pAddWrap"></div>
+      <p class="price-note p-avisos">Los precios están sujetos a cambio sin previo aviso. Todas las imágenes son de referencia. Modificadas por IA.</p>
     </div>
   </div>
 </div>
@@ -1999,6 +2008,7 @@ function openDetail(id){
   var p = PRODUCTS.find(function(x){ return x.id === id; });
   if(!p) return;
   currentDetail = id;
+  detailView.classList.toggle("con-selector", !!(p.opciones && tienePrecio(p)));
   aplicarTono(detailView, p.id);
   setMainPhoto(p, productPhotos(p)[0]);
   renderThumbs(p);
