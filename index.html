@@ -193,24 +193,47 @@ section[id]{scroll-margin-top:76px}
 .seccion-card b{font-size:1.15rem}
 .seccion-card small{display:block;color:var(--muted);font-weight:700;margin-top:2px}
 .seccion-card .seccion-flecha{font-size:1.4rem;color:var(--green);font-weight:900}
-.opcion-picker{border:2px solid var(--border);border-radius:18px;padding:14px;margin:14px 0;background:var(--surface)}
-.opcion-picker h4{margin:0 0 10px;font-size:1.1rem}
-.opcion-cuerpo{display:flex;gap:14px;align-items:stretch}
-.opcion-lista{flex:1 1 55%;display:flex;flex-direction:column;gap:8px;min-width:0}
-.opcion-fila{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid var(--border);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-weight:800;padding:12px;min-height:52px;cursor:pointer}
-.opcion-fila small{display:block;color:var(--muted);font-weight:700}
-.opcion-fila .opcion-precio{margin-left:auto;color:var(--green);white-space:nowrap}
+.opcion-picker{border:2px solid var(--border);border-radius:18px;padding:10px;margin:14px 0;background:var(--surface)}
+.opcion-picker h4{margin:0 0 8px;font-size:1.1rem}
+.opcion-cuerpo{display:flex;gap:10px;align-items:stretch}
+.opcion-lista{flex:1.25 1 0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.opcion-fila{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;width:100%;box-sizing:border-box;text-align:left;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:800;font-size:.95rem;line-height:1.15;padding:8px 10px;cursor:pointer}
+.opcion-fila>span:first-child{min-width:0;overflow-wrap:break-word}
+.opcion-fila small{display:block;color:var(--muted);font-weight:700;font-size:.8rem;margin-top:2px}
+.opcion-fila .opcion-precio{color:var(--green);white-space:nowrap}
 .opcion-fila[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 .opcion-fila[aria-pressed="true"] small{color:#cdeee0}
 .opcion-fila[aria-pressed="true"] .opcion-precio{color:#fff}
-.opcion-foto{flex:1 1 45%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0}
-.opcion-foto img{max-width:100%;max-height:340px;object-fit:contain;border-radius:14px}
-.opcion-foto figcaption{font-weight:900;color:var(--ink);text-align:center}
+.opcion-foto{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;margin:0}
+.opcion-foto img{width:100%;height:auto;max-height:460px;object-fit:contain;border-radius:14px}
+.opcion-foto figcaption{font-weight:900;color:var(--ink);text-align:center;line-height:1.15}
 .variante-opciones{flex-direction:column;flex-wrap:nowrap}
-.variante-opcion{display:flex;justify-content:space-between;gap:10px;width:100%;border-radius:12px;text-align:left}
+.variante-opcion{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;width:100%;box-sizing:border-box;border-radius:12px;text-align:left;line-height:1.15}
+.variante-opcion>span:first-child{min-width:0;overflow-wrap:break-word}
+.variante-opcion small{display:block;color:var(--muted);font-weight:700;font-size:.8rem;margin-top:2px}
+.variante-opcion .opcion-precio{color:var(--green);white-space:nowrap}
 .detail-logo{background:none;border:0;padding:0;cursor:pointer;flex:0 0 auto}
 .detail-logo img{width:46px;height:46px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:12px;padding:2px;display:block}
-@media(max-width:560px){.opcion-foto img{max-height:260px}.opcion-fila{padding:10px}}
+
+/* v85: paleta según el tono de la foto (tarjeta, detalle y selectores) */
+.card{background:linear-gradient(180deg,var(--tono-suave,var(--surface)),var(--surface) 58%);border-color:var(--tono-borde,var(--border))}
+.card .price{color:var(--tono-texto,var(--green))}
+.card .cat{color:var(--tono-texto,var(--sun-strong))}
+.card .variante-btn{border-color:var(--tono-borde,var(--border))}
+.card .variante-opcion[aria-pressed="true"]{background:var(--tono-acento,var(--sun));border-color:var(--tono-acento,var(--sun));color:#fff}
+.card .variante-opcion[aria-pressed="true"] small{color:#e8f4ee}
+.card .variante-opcion[aria-pressed="true"] .opcion-precio{color:#fff}
+.detail-view{background:linear-gradient(180deg,var(--tono-suave,var(--bg)),var(--bg) 340px)}
+.detail-view .detail-top{background:var(--tono-suave,var(--bg));border-bottom-color:var(--tono-borde,var(--border))}
+#pPrice{color:var(--tono-texto,var(--green))}
+#pCat{color:var(--tono-texto,var(--sun-strong))}
+.opcion-picker{background:var(--tono-suave,var(--surface));border-color:var(--tono-borde,var(--border))}
+.opcion-picker h4{color:var(--tono-texto,var(--ink))}
+.opcion-fila{border-color:var(--tono-borde,var(--border))}
+.opcion-fila .opcion-precio{color:var(--tono-texto,var(--green))}
+.opcion-fila[aria-pressed="true"]{background:var(--tono-acento,var(--green));border-color:var(--tono-acento,var(--green))}
+.opcion-foto figcaption{color:var(--tono-texto,var(--ink))}
+@media(max-width:560px){.opcion-picker{padding:8px}.opcion-cuerpo{gap:8px}.opcion-lista{flex:1.3 1 0}.opcion-foto{flex:1 1 0}.opcion-foto img{max-height:340px}.opcion-fila{padding:7px 8px;font-size:.9rem}}
 
 .add-btn:active{transform:scale(.98)}
 .add-btn.added{background:var(--green);color:#fff}
@@ -1155,6 +1178,24 @@ function lineaCarrito(clave){
   if(partes.length !== 1) return null;
   return {p:p, variante:"", precio:p.price, img:p.img, nombre:p.name};
 }
+
+/* v85: tono dominante de cada foto (revisado foto por foto); sin tono = verde/dorado Rayito */
+var TONOS_FOTO = {"fabuloso": 177, "shampoo-trastes": 123, "detergente-liquido-mas-color": 199, "detergente-liquido-ariel-downy": 267, "detergente-liquido-roma": 182, "shampoo-ropa-vel-rosita": 340, "removedor-manchas-vanish": 340, "suavizante-tipo-suavitel": 176, "creolina-1l": 26, "creolina-400ml": 26, "champu-antipulgas-1l": 271, "champu-antipulgas-400ml": 271, "desinfectante-mascotas": 230, "fibra-alambre-chica": 28, "fibra-alambre-grande": 27, "fibra-alambre-jumbo": 27, "durafib-verde": 28, "durafib-doble": 33, "la-fregona": 27, "tallon-oro-plata": 36, "fregon-multiusos": 266, "quadrifela-chica": 17, "quadrifela-grande": 17, "lim-co": 35, "maxi-mary": 205, "tierra-tallar": 28, "trapitos-multiusos": 23, "fibra-espiral": 230, "roma-250g": 213, "roma-500g": 213, "roma-1kg": 213, "golondrina-blanqueador-40g": 48, "golondrina-oxi-poder-40g": 319, "daroma-400g": 190, "tepeyac-400g": 40, "zote-rosa-100g": 342, "zote-rosa-200g": 342, "zote-rosa-400g": 342, "zote-blanco-100g": 342, "zote-blanco-200g": 342, "zote-blanco-400g": 342, "esponja-forma-8": 346, "esponja-cuadrada-mediana": 184, "esponja-cuadrada-chica": 185, "franela-medio-metro": 351, "franela-estampada": 1, "almorol-vasito": 193, "glicerina-1l": 20, "shampoo-auto-1l": 28, "microfibra-40cm": 249, "microfibra-30cm": 147, "cepillo-coche": 20, "aroma-auto": 192, "esencia-auto-50ml": 216, "jarabe-ajolotius": 114, "agua-oxigenada-medio": 21, "agua-oxigenada": 21, "oxido-zinc": 2, "haba-alcanforada": 29, "fumi-max-polvo": 48, "exterminador-borax": 143, "moscafin-500ml": 262, "moscafin-1l": 262, "tron-500ml": 204, "tron-1l": 204, "fumimax": 355, "insecticelta": 144, "plaga-fin": 2, "maton": 52, "punto-final": 48, "pega-ratas-chica": 38, "pega-ratas-grande": 39, "churritos-caza-facil": 23, "cebo-ratas": 355, "fosfuro-zinc": 36, "crema-nivea": 21, "crema-teatrical": 4, "crema-ponds": 349, "crema-almendras": 204, "crema-vitamina-e": 37, "crema-sabila": 82, "crema-bebe": 201, "aceite-papa": 20, "aceite-rosa-mosqueta": 351, "aceite-ricino": 218, "aceite-jojoba": 352, "aceite-linaza": 50, "aceite-menta": 185, "aceite-coco-50ml": 219, "aceite-arrayan": 188, "aceite-palo": 24, "aceite-mamey": 4, "aceite-coco-125g": 218, "colcrim": 5, "agua-de-rosas-125ml": 3, "acetona": 339, "pomada-pan-puerco": 35, "alcohol-rojo-125ml": 31, "alcohol-rojo-500ml": 4, "gel-cabello-zeus": 24, "gel-extremo-xtreme": 27, "creolina-400ml::400 ml": 22, "creolina-400ml::1 litro": 22, "champu-antipulgas-400ml::400 ml": 271, "champu-antipulgas-400ml::1 litro": 271, "fibra-alambre-chica::Chica": 28, "fibra-alambre-chica::Grande": 27, "fibra-alambre-chica::Jumbo": 27, "quadrifela-chica::Chica": 17, "quadrifela-chica::Grande": 17, "roma-250g::Roma 250 g": 185, "roma-250g::Roma 500 g": 185, "roma-250g::Roma 1 kg": 185, "zote-rosa-100g::Rosa 100 g": 335, "zote-rosa-100g::Rosa 200 g": 335, "zote-rosa-100g::Rosa 400 g": 335, "esponja-cuadrada-chica::Cuadrada chica": 185, "esponja-cuadrada-chica::Cuadrada mediana": 184, "esponja-cuadrada-chica::Forma 8": 346, "franela-medio-metro::Medio metro": 351, "franela-medio-metro::Estampada": 1, "microfibra-30cm::30 cm": 147, "microfibra-30cm::40 cm": 249, "agua-oxigenada-medio::Medio litro": 21, "agua-oxigenada-medio::Un litro": 21, "moscafin-500ml::500 ml": 261, "moscafin-500ml::1 litro": 262, "tron-500ml::500 ml": 204, "tron-500ml::1 litro": 204, "pega-ratas-chica::Chica": 38, "pega-ratas-chica::Grande": 39, "alcohol-rojo-125ml::125 mL": 31, "alcohol-rojo-125ml::500 mL": 4, "detergente-liquido-mas-color::tipo Más Color": 198, "detergente-liquido-mas-color::tipo Ariel con Downy": 215, "detergente-liquido-mas-color::tipo Roma": 185, "shampoo-ropa-vel-rosita::tipo Vel Rosita": 340, "shampoo-ropa-vel-rosita::para ropa oscura": 42, "daroma-400g::Daroma": 185, "daroma-400g::Tepeyac": 40, "lim-co::LIM-CO con brocha": 35, "lim-co::MAXI Mary": 205, "durafib-verde::Verde (3 piezas)": 140, "durafib-verde::Con esponja (2 piezas)": 33, "fumimax::Líquido 500 ml": 355, "fumimax::Polvo 70 g": 48, "gel-cabello-zeus::Zeus Dark 250 g": 24, "gel-cabello-zeus::Extremo Xtreme 500 g": 27, "fabuloso::Floral": 335, "fabuloso::Menta": 170, "fabuloso::Lavanda": 270, "fabuloso::Mar fresco": 200, "fabuloso::Manzana canela": 8, "fabuloso::Sandía": 350, "fabuloso::Limón": 55, "fabuloso::Mango": 32, "fabuloso::Durazno": 22, "fabuloso::Maracuyá": 315, "suavizante-tipo-suavitel::Downy": 215, "suavizante-tipo-suavitel::Floral": 335, "suavizante-tipo-suavitel::Stephano": 140, "tierra-tallar::Verde": 140, "tierra-tallar::Rosa": 335, "tallon-oro-plata::Oro": -1, "amoniaco-medio::Medio litro": -1, "amoniaco-medio::Un litro": -1, "roma-250g::A granel 1 kg": -1, "bicarbonato-250g::250 g": -1, "bicarbonato-250g::500 g": -1, "bicarbonato-250g::1 kg": -1, "precarbonato-250g::250 g": -1, "precarbonato-250g::500 g": -1, "precarbonato-250g::1 kg": -1, "zote-rosa-100g::Blanco 100 g": -1, "zote-rosa-100g::Blanco 200 g": -1, "zote-rosa-100g::Blanco 400 g": -1, "franela-medio-metro::1 metro": -1, "detergente-liquido-mas-color::tipo Zote con bicarbonato": -1, "fibra-verde-scotch-brite::Verde": -1, "fibra-verde-scotch-brite::Negra para parrillas": -1, "piedra-alumbre::Pieza": -1, "piedra-alumbre::Bolsita (lumbre)": -1, "suavizante-tipo-suavitel::Bebé": -1, "tallon-oro-plata::Plata": -1};
+function aplicarTono(el, clave){
+  if(!el) return;
+  var h = TONOS_FOTO[clave];
+  if(h === undefined && clave && clave.indexOf("::") > -1) h = TONOS_FOTO[clave.split("::")[0]];
+  if(h === undefined || h < 0){
+    ["--tono-suave","--tono-borde","--tono-acento","--tono-texto"].forEach(function(v){ el.style.removeProperty(v); });
+    el.removeAttribute("data-tono");
+    return;
+  }
+  el.style.setProperty("--tono-suave","hsl(" + h + ",82%,94%)");
+  el.style.setProperty("--tono-borde","hsl(" + h + ",52%,70%)");
+  el.style.setProperty("--tono-acento","hsl(" + h + ",62%,28%)");
+  el.style.setProperty("--tono-texto","hsl(" + h + ",68%,25%)");
+  el.setAttribute("data-tono", String(h));
+}
 function selectorVarianteHTML(p, detalle){
   if(p.opciones){
     var filas = p.opciones.map(function(o){
@@ -1200,6 +1241,7 @@ function manejarSelectorVariante(e){
     var foto = picker.querySelector("[data-opcion-foto]");
     if(foto){ foto.src = op.img; foto.alt = "Foto de " + prod.name + " — " + op.label; }
     var nom = picker.querySelector("[data-opcion-nombre]"); if(nom) nom.textContent = op.label;
+    aplicarTono(cont && cont.classList.contains("card") ? cont : detailView, prod.id + "::" + clave);
     if(cont && cont.classList.contains("card")){
       var pr = cont.querySelector(".price"); if(pr) pr.textContent = "$" + op.precio;
       var ab = cont.querySelector("[data-add]"); if(ab) ab.textContent = "🛒 Agregar al carrito · " + op.label;
@@ -1294,6 +1336,7 @@ function renderProducts(filter){
     shown++;
     var soloNombre = !p.img && !tienePrecio(p) && !p.priceText;
     var card = document.createElement("article");
+    aplicarTono(card, p.id);
     card.className = "card" + (soloNombre ? " solo-nombre" : "");
     if(!soloNombre){
       card.setAttribute("data-detail", p.id);
@@ -1956,6 +1999,7 @@ function openDetail(id){
   var p = PRODUCTS.find(function(x){ return x.id === id; });
   if(!p) return;
   currentDetail = id;
+  aplicarTono(detailView, p.id);
   setMainPhoto(p, productPhotos(p)[0]);
   renderThumbs(p);
   document.getElementById("pCat").textContent = p.catLabel;
