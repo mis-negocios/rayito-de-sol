@@ -1,23 +1,14 @@
 {
-  "name": "Rayito de Sol - Jarcería",
+  "name": "Rayito de Sol",
   "short_name": "Rayito de Sol",
-  "description": "Jarcería Rayito de Sol: limpieza, líquidos y plásticos. Pide por WhatsApp.",
-  "start_url": "./",
-  "scope": "./",
+  "description": "Jarciería y limpieza en Granjas San Pablo de las Salinas: líquidos a granel, artículos de limpieza y plásticos.",
+  "start_url": "https://mis-negocios.github.io/rayito-de-sol/",
+  "scope": "https://mis-negocios.github.io/rayito-de-sol/",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#0d5c46",
+  "background_color": "#eaf6f1",
+  "theme_color": "#0e7c6b",
   "icons": [
-    {
-      "src": "icono-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icono-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
   ]
 }
