@@ -1141,10 +1141,10 @@ var SECCIONES_LIQUIDOS = [
  {id:"cocina", nombre:"Para tu cocina", ids:["desengrasante-blazo","shampoo-trastes"]},
  {id:"pisos", nombre:"Para tus pisos", ids:["fabuloso","limpiador-pino-blanco"]},
  {id:"desinfectantes", nombre:"Líquidos desinfectantes", ids:["cloro-granel","vinagre-desinfectante","amoniaco-medio"]},
- {id:"bano", nombre:"Para tu baño", ids:[]}
+ {id:"bano", nombre:"Para tu baño", ids:["guantes-ambiderm-chica","guantes-dermacare-chica","guantes-vitex-combinados-chica","guantes-vitex-nitrilo-chica","guantes-adex"]}
 ];
 var seccionLiquidos = null, seccionPushed = false;
-function visiblesLiquidos(){ return PRODUCTS.filter(function(p){ return p.cat === "liquidos" && !p.oculto; }).length; }
+function visiblesLiquidos(){ var vistos={}; SECCIONES_LIQUIDOS.forEach(function(sec){ sec.ids.forEach(function(id){ var pp=productoPorId(id); if(pp && !pp.oculto) vistos[id]=true; }); }); return Object.keys(vistos).length; }
 
 /* CARRITO PERSISTENTE INICIO
    El carrito se guarda en el teléfono del cliente (localStorage) para que
@@ -1345,7 +1345,7 @@ function renderProducts(filter){
   PRODUCTS.forEach(function(p){
     if(p.oculto) return;
     if(idsSeccion && idsSeccion.indexOf(p.id) === -1) return;
-    if(filter !== "todos" && p.cat !== filter) return;
+    if(!idsSeccion && filter !== "todos" && p.cat !== filter) return;
     if(q && norm(p.name + " " + p.desc + " " + p.meta + " " + p.catLabel + " " + (p.opciones ? p.opciones.map(function(o){ return o.label; }).join(" ") : "")).indexOf(q) === -1) return;
     shown++;
     var soloNombre = !p.img && !tienePrecio(p) && !p.priceText;
@@ -1486,7 +1486,7 @@ function entrarCategoria(f){
   renderProducts(f);
   document.body.classList.add("vista-categoria");
   document.getElementById("categoriaTitulo").textContent = TITULO_CATEGORIA[f] || "Catálogo";
-  var n = 0; PRODUCTS.forEach(function(p){ if(!p.oculto && (f === "todos" || p.cat === f)) n++; });
+  var n = 0; if(f === "liquidos"){ n = visiblesLiquidos(); } else { PRODUCTS.forEach(function(p){ if(!p.oculto && (f === "todos" || p.cat === f)) n++; }); }
   document.getElementById("categoriaCuenta").textContent = f === "liquidos"
     ? n + " productos · escoge una sección"
     : n + (n === 1 ? " producto" : " productos");
