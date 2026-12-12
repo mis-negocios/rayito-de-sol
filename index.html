@@ -2261,7 +2261,7 @@ renderCart();
 
 
 <!-- v103: botón ESTABLE ARRIBA para instalar Rayito de Sol (amarillo con rojo; no se mueve, no rebota; solo se quita con la × o al instalar) -->
-<button type="button" id="installBtn101" hidden><span id="installBtn101Texto">Crear acceso directo</span><span id="installClose101" role="button" aria-label="Cerrar">✕</span></button>
+<button type="button" id="installBtn101" hidden><span id="installBtn101Texto">Toca para poner en tu pantalla</span><span id="installClose101" role="button" aria-label="Cerrar">✕</span></button>
 
 <script>
 (function(){
@@ -2301,7 +2301,7 @@ renderCart();
   }catch(e){}
   var btn = document.getElementById('installBtn101');
   if(!btn) return;
-  var LS_OK = 'rayito-instalar-v103', LS_NO = 'rayito-instalar-no-v103';
+  var LS_OK = 'rayito-instalar-v104', LS_NO = 'rayito-instalar-no-v104';
   function esStandalone(){
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone;
   }
@@ -2313,7 +2313,7 @@ renderCart();
   }catch(e){}
   var deferred = null, mostrado = false, manual = false;
   var texto = document.getElementById('installBtn101Texto');
-  var TEXTO_BOTON = 'Crear acceso directo';
+  var TEXTO_BOTON = 'Toca para poner en tu pantalla';
   function textoManual(){
     var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
     return ios ? 'En tu iPhone: toca Compartir y luego «Añadir a pantalla de inicio».' : 'En Android: toca ⋮ y luego «Instalar app».';
