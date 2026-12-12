@@ -527,13 +527,14 @@ body.vista-categoria .catalogo-inicio,body.vista-busqueda .catalogo-inicio{displ
 .opcion-picker.fabuloso-picker .opcion-foto img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;object-position:right center;border-radius:0;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 55%);mask-image:linear-gradient(to right,transparent 0,#000 55%)}
 .opcion-picker.fabuloso-picker .opcion-foto figcaption{position:absolute;right:10px;bottom:6px;z-index:2;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.65)}
 
-/* v101: botón ESTABLE para instalar en la pantalla del teléfono (PWA).
-   Amarillo con rojo, fijo abajo, sin movimiento, sin rebote, sin animación.
-   z-index 60: queda debajo del carrito (70) y del detalle (75), así nunca
-   tapa el botón de pedido por WhatsApp. Solo se quita con la × o al instalar. */
-#installBtn101{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;z-index:60;background:#FFD400;border:3px solid #D32F2F;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:12px 44px 12px 16px;cursor:pointer;text-align:center}
+/* v103: botón ESTABLE para instalar en la pantalla del teléfono (PWA).
+   Amarillo con rojo, fijo ARRIBA, sin movimiento, sin rebote, sin animación.
+   z-index 60: queda debajo del carrito (70) y del detalle (75). Mientras está
+   visible, el JS añade padding-top al body para no tapar el encabezado.
+   Solo se quita con la × o al instalar. */
+#installBtn101{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));max-width:480px;margin:0 auto;z-index:60;background:#FFD400;border:3px solid #D32F2F;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:12px 44px 12px 16px;cursor:pointer;text-align:center}
 #installBtn101[hidden]{display:none}
-#installBtn101Texto{display:block;color:#C62828;font-weight:800;font-size:1rem;line-height:1.35}
+#installBtn101Texto{display:block;color:#C62828;font-weight:800;font-size:1.15rem;line-height:1.35}
 #installClose101{position:absolute;top:-12px;right:-8px;width:28px;height:28px;border-radius:50%;border:2px solid #D32F2F;background:#fff;color:#D32F2F;font-size:.9rem;font-weight:800;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 </style>
 <link rel="manifest" href="manifest.json">
@@ -2259,8 +2260,8 @@ renderCart();
 </script>
 
 
-<!-- v101: botón ESTABLE para instalar Rayito de Sol (amarillo con rojo; no se mueve, no rebota; solo se quita con la × o al instalar) -->
-<button type="button" id="installBtn101" hidden><span id="installBtn101Texto">Instala en tu pantalla principal<br>para que puedas pedir<br>tus productos</span><span id="installClose101" role="button" aria-label="Cerrar">✕</span></button>
+<!-- v103: botón ESTABLE ARRIBA para instalar Rayito de Sol (amarillo con rojo; no se mueve, no rebota; solo se quita con la × o al instalar) -->
+<button type="button" id="installBtn101" hidden><span id="installBtn101Texto">Crear acceso directo</span><span id="installClose101" role="button" aria-label="Cerrar">✕</span></button>
 
 <script>
 (function(){
@@ -2289,7 +2290,7 @@ renderCart();
   if(video.ended) terminar();
 })();
 
-/* v101: botón ESTABLE para instalar en la pantalla del teléfono (PWA); claves -v101. Sin rebote, sin música. */
+/* v103: botón ESTABLE ARRIBA para instalar en la pantalla del teléfono (PWA); claves -v103. Sin rebote, sin música. */
 (function(){
   try{
     if('serviceWorker' in navigator){
@@ -2300,7 +2301,7 @@ renderCart();
   }catch(e){}
   var btn = document.getElementById('installBtn101');
   if(!btn) return;
-  var LS_OK = 'rayito-instalar-v101', LS_NO = 'rayito-instalar-no-v101';
+  var LS_OK = 'rayito-instalar-v103', LS_NO = 'rayito-instalar-no-v103';
   function esStandalone(){
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone;
   }
@@ -2312,37 +2313,50 @@ renderCart();
   }catch(e){}
   var deferred = null, mostrado = false, manual = false;
   var texto = document.getElementById('installBtn101Texto');
-  var TEXTO_BOTON = 'Instala en tu pantalla principal<br>para que puedas pedir<br>tus productos';
+  var TEXTO_BOTON = 'Crear acceso directo';
   function textoManual(){
     var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
     return ios ? 'En tu iPhone: toca Compartir y luego «Añadir a pantalla de inicio».' : 'En Android: toca ⋮ y luego «Instalar app».';
   }
+  function ajustarPaddingSuperior(){
+    if(btn.hidden){ document.body.style.paddingTop = ''; return; }
+    var margenSuperior = parseFloat(window.getComputedStyle(btn).top);
+    if(!isFinite(margenSuperior)) margenSuperior = 10;
+    document.body.style.paddingTop = (margenSuperior + btn.offsetHeight + 10) + 'px';
+  }
+  function ocultar(){
+    btn.hidden = true;
+    ajustarPaddingSuperior();
+  }
   function mostrar(){
     if(mostrado) return; mostrado = true;
     btn.hidden = false;
+    ajustarPaddingSuperior();
   }
   setTimeout(mostrar, 300);
+  window.addEventListener('resize', ajustarPaddingSuperior);
+  window.addEventListener('load', ajustarPaddingSuperior);
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault();
     deferred = e;
-    if(manual && texto){ texto.innerHTML = TEXTO_BOTON; manual = false; }
+    if(manual && texto){ texto.innerHTML = TEXTO_BOTON; manual = false; ajustarPaddingSuperior(); }
   });
   btn.addEventListener('click', function(){
     if(!deferred){
-      if(texto){ texto.textContent = textoManual(); manual = true; }
+      if(texto){ texto.textContent = textoManual(); manual = true; ajustarPaddingSuperior(); }
       return;
     }
     deferred.prompt();
     if(deferred.userChoice){
       deferred.userChoice.then(function(r){
         if(r && r.outcome === 'accepted'){ try{ localStorage.setItem(LS_OK, 'si'); }catch(e){} }
-        btn.hidden = true; deferred = null;
-      }).catch(function(){ btn.hidden = true; });
-    } else { btn.hidden = true; }
+        ocultar(); deferred = null;
+      }).catch(function(){ ocultar(); });
+    } else { ocultar(); }
   });
   function posponer(){
     try{ localStorage.setItem(LS_NO, String(Date.now())); }catch(e){}
-    btn.hidden = true;
+    ocultar();
   }
   var x = document.getElementById('installClose101');
   if(x) x.addEventListener('click', function(ev){ ev.stopPropagation(); posponer(); });
